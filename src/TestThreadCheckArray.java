@@ -1,21 +1,30 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
+/**
+ * This program checks an ArrayList of integers and determines whether it can be partitioned into two subsets such that the sum of each subset is equal.
+ */
 public class TestThreadCheckArray {
+    /**
+     * Main method to run the program.
+     * @param args Command line arguments (not used).
+     */
     public static void main(String[] args) {
         try (Scanner input = new Scanner(System.in)) {
             Thread thread1, thread2;
             System.out.println("Enter number for array size");
             int num = input.nextInt();
-            int[] array = new int[num];
+            ArrayList<Integer> list = new ArrayList<>(num);
             System.out.println("Enter numbers for array");
 
             for (int index = 0; index < num; index++)
-                array[index] = input.nextInt();
+                list.add(input.nextInt());
 
             System.out.println("Enter number");
             num = input.nextInt();
 
-            SharedData sd = new SharedData(array, num);
+            SharedData sd = new SharedData(list, num);
 
             thread1 = new Thread(new ThreadCheckArray(sd), "thread1");
             thread2 = new Thread(new ThreadCheckArray(sd), "thread2");
@@ -31,13 +40,13 @@ public class TestThreadCheckArray {
                 System.out.println("Sorry");
                 return;
             }
-            System.out.println("Solution for b : " + sd.getB() + ",n = " + sd.getArray().length);
+            System.out.println("Solution for b : " + sd.getB() + ",n = " + sd.getArray().size());
             System.out.print("I:    ");
-            for (int index = 0; index < sd.getArray().length; index++)
+            for (int index = 0; index < sd.getArray().size(); index++)
                 System.out.print(index + "    ");
             System.out.println();
             System.out.print("A:    ");
-            for (int index : sd.getArray()) {
+            for (Integer index : sd.getArray()) {
                 System.out.print(index);
                 int counter = 5;
                 while (true) {
